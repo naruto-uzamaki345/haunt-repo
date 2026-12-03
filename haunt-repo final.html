@@ -790,6 +790,11 @@ function bossDraw(){
   if(b.mode==="dying")bossMsg("It crumbles back into the floor.");
   $("#bu1").style.width=(Math.max(0,b.hp)/b.max*100)+"%";
   $("#bu1").style.background=b.phase===2?"#ff4d6a":"var(--ember)"}
+// TEST CHEAT: press B anywhere to jump to the boss fight (press B again to restart it)
+document.addEventListener("keydown",e=>{
+  if(e.key.toLowerCase()!=="b"||e.ctrlKey||e.metaKey||e.altKey)return;
+  st.boss=true;st.b=newBoss();st.view="boss";st.over=false;st.hp=100;hp();
+  $("#lose").hidden=true;$("#win").hidden=true;render()});
 
 /* ---------- start ---------- */
 st.hp=100;st.en=100;hp();tally();render();
